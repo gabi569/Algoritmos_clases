@@ -1,0 +1,21 @@
+1. ¿Qué valor devuelve ReadLine() cuando alcanza el final del archivo?
+
+ReadLine() al final del archivo: Devuelve null (en C#, un string? nulo), lo que permite usar patrones
+como while ((linea = sr.ReadLine()) != null).
+
+2. ¿Qué sucede si instancias new StreamWriter("datos.txt", false)?
+
+new StreamWriter("datos.txt", false): El segundo parámetro (append: false) indica sobrescribir el
+archivo si ya existe, o crearlo si no existe.
+
+3. ¿Cuál es la ventaja de la sentencia using (StreamReader sr = ...) en lugar de abrir y
+cerrar manualmente el archivo?
+
+Sentencia using: Llama automáticamente a Dispose() al salir del bloque 
+(incluso si se lanza una excepción), liberando el manejador del archivo (FileStream) y vaciando el
+búfer interno.
+
+4. ¿Qué diferencia hay entre Read() y Peek() en StreamReader?
+
+Read() vs. Peek(): Ambos devuelven un int (el código del carácter o -1 si no hay más caracteres).
+Read() consume y avanza el cursor; Peek() solo inspecciona el siguiente carácter sin moverlo.
